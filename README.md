@@ -24,10 +24,12 @@ AI_Trainee_Assignment/
 
 1. The user enters a request in the frontend.
 2. The Frontend Agent sends the request to the backend.
-3. The Backend Agent asks 2 to 3 clarification questions.
+3. The Backend Agent asks 2 to 4 clarification questions (format, tone, length, audience).
 4. The Frontend Agent passes the answers back.
 5. The Backend Agent returns the final generated result.
 6. The frontend shows the full chat conversation and the final output panel.
+
+Supported formats include blogs, articles, posts, press releases, newsletters, essays, summaries, reports, and briefings.
 
 ## Backend Setup
 
@@ -69,7 +71,7 @@ Request body:
 
 ```json
 {
-  "message": "Create a short blog on AI in hiring"
+  "message": "Create a press release about a new AI product"
 }
 ```
 
@@ -91,12 +93,13 @@ Request body:
 Use this short script while recording the demo:
 
 1. Introduce the app as a multi-agent AI trainee assessment.
-2. Enter: `Create a short blog on AI in hiring`.
+2. Enter: `Draft a newsletter about cybersecurity for small businesses`.
 3. Show the Frontend Agent passing the task to the Backend Agent.
 4. Answer the clarification questions, for example:
-   - Tone: `formal`
-   - Length: `short`
-   - Audience: `recruiters`
+  - Format: `newsletter`
+  - Tone: `friendly`
+  - Length: `medium`
+  - Audience: `general readers`
 5. Point out the live conversation log and the final output section.
 6. Refresh the page or use Reset to show the clean UI state.
 
