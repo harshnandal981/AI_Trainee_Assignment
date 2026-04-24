@@ -1,0 +1,78 @@
+AI Trainee Assessment Project Report (Cocolevio LLC)
+Repository: https://github.com/harshnandal981/AI_Trainee_Assignment
+
+Overview
+- React frontend + FastAPI backend implementing a multi-agent conversation demo.
+- Frontend Agent collects requests and sends them to the Backend Agent.
+- Backend Agent asks clarifying questions and returns a final response.
+- UI shows full conversation and a final output panel.
+
+Folder Structure (short content summary)
+- .gitignore: ignores build artifacts and environment folders.
+- README.md: setup, API usage, and demo script.
+- backend/
+  - main.py: FastAPI server, session state, question flow, and content generator.
+  - requirements.txt: Python dependencies.
+- frontend/
+  - index.html: HTML entry point.
+  - package.json: dependencies and scripts.
+  - vite.config.js: dev server config.
+  - src/
+    - App.jsx: chat UI, API calls, state management.
+    - main.jsx: React entry.
+    - styles.css: UI styling and layout.
+
+Architecture Summary
+- Frontend (React + Vite)
+  - Chat-style UI and message history.
+  - Calls POST /start-task and POST /reply.
+  - Shows messages for User, Frontend Agent, and Backend Agent.
+  - Displays final output in a dedicated panel.
+- Backend (FastAPI)
+  - In-memory conversation store keyed by session_id.
+  - Generates clarification questions and builds final responses.
+  - Supports multiple output formats (blog, article, post, press release, newsletter, essay, summary, report, briefing).
+
+Workflow
+1) User enters a request in the frontend.
+2) Frontend Agent sends it to POST /start-task.
+3) Backend Agent responds with clarification questions.
+4) Frontend Agent sends answers via POST /reply.
+5) Backend Agent returns the final output.
+6) Frontend displays the full conversation and final output.
+
+Backend Logic Highlights (main.py)
+- build_questions(): decides which questions to ask.
+- detect_format(), detect_tone(), detect_length(), detect_audience(): infer settings from answers.
+- extract_topic(): pulls topic from the request.
+- build_format_output(): returns format-specific content.
+- build_final_output(): orchestrates detection and generation.
+
+Frontend Logic Highlights (App.jsx)
+- startTask(): sends request to /start-task and renders messages.
+- submitAnswer(): sends each answer to /reply and updates the chat.
+- quick answers are parsed from question text for convenience.
+- responsive layout with loading animation and avatars.
+
+API Endpoints
+- POST /start-task
+  - Request: { "message": "Write a blog on remote work trends" }
+  - Response: session_id, first question, and agent messages.
+- POST /reply
+  - Request: { "session_id": "...", "answer": "friendly" }
+  - Response: next question or final output.
+
+How to Run
+Backend:
+- pip install -r requirements.txt
+- uvicorn main:app --reload --host 127.0.0.1 --port 8000
+
+Frontend:
+- npm install
+- npm run dev
+
+Open: http://localhost:5173
+
+Notes
+- Conversation state is stored in memory (no database).
+- The project is beginner-friendly and designed for recruiter demos.
